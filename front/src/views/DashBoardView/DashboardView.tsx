@@ -1,8 +1,18 @@
-import React from 'react'
+'use client'
+
+import { useAuth } from "@/context/AuthContext"
+
 
 const DashboardView = () => {
+  const {userData} = useAuth(); 
   return (
-    <div>DashboardView</div>
+    <div>
+      <h1>Welcome: {userData?.user.name}</h1>
+      
+      <p>Your mail: {userData?.user.email}</p>
+      <p>Your address: {userData?.user.address}</p>
+
+    </div>
   )
 }
 

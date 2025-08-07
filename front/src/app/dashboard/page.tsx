@@ -1,4 +1,4 @@
-import DashboardView from '@/views/DashBoardView/DashboardView'
+import DashboardView from '@/views/DashboardView/DashboardView'
 
 
 const DashboardPage = () => {

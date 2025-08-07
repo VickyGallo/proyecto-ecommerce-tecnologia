@@ -1,251 +1,158 @@
-"use client"
+"use client";
 
-import { useState } from "react"
-import Link from "next/link"
-import { Menu, ShoppingCart, User, Search, Store } from "lucide-react"
+import Link from "next/link";
+import { Menu, ShoppingCart, User, Search, Store } from "lucide-react";
 
 
-import { Badge } from "@/components/Badge/Badge"
-import { Button } from "../Button/Button"
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from "../Dropdown-menu/dropdown-menu"
-import { Sheet, SheetContent, SheetTrigger } from "../Sheet/Sheet"
+import { Button } from "../Button/Button";
 
-// Simulamos el estado del usuario - en tu app real esto vendría de tu sistema de auth
-const useAuth = () => {
-  const [isAuthenticated, setIsAuthenticated] = useState(false)
-  const [user, setUser] = useState(null)
+import { Sheet, SheetContent, SheetTrigger } from "../Sheet/Sheet";
 
-  const login = () => {   
-    setIsAuthenticated(true)
-    setUser({ name: "Juan Pérez", email: "juan@example.com", avatar: "JP" })
-  }
 
-  const logout = () => {
-    setIsAuthenticated(false)
-    setUser(null)
-  }
+// // Simulamos el estado del usuario - en tu app real esto vendría de tu sistema de auth
+// const useAuth = () => {
+//   const [isAuthenticated, setIsAuthenticated] = useState(false)
+//   const [user, setUser] = useState(null)
 
-  return { isAuthenticated, user, login, logout,  }
-}
+//   const login = () => {
+//     setIsAuthenticated(true)
+//     setUser({ name: "Juan Pérez", email: "juan@example.com", avatar: "JP" })
+//   }
 
-// Simulamos el carrito
-const useCart = () => {
-  const [cartItems] = useState(3) // Número de items en el carrito
-  return { cartItems }
-}
+//   const logout = () => {
+//     setIsAuthenticated(false)
+//     setUser(null)
+//   }
+
+//   return { isAuthenticated, user, login, logout,  }
+// }
+
+// // Simulamos el carrito
+// const useCart = () => {
+//   const [cartItems] = useState(3) // Número de items en el carrito
+//   return { cartItems }
+// }
 
 export default function Navbar() {
-  const { isAuthenticated, user, login, logout,  } = useAuth()
-  const { cartItems } = useCart()
-
   return (
-    <header className=" w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-      <div className=" flex h-16 items-center justify-between px-4">
+      <header className="w-full border-b bg-gradient-to-r from-neutral-900 via-neutral-800 to-neutral-700/90 backdrop-blur supports-[backdrop-filter]:bg-neutral-800/60 shadow-md">
+      <div className="flex h-16 items-center justify-between px-6 md:px-10 bg-gradient-to-r from-neutral-900 via-neutral-800 to-neutral-700/90 font-inter">
         {/* Logo */}
-        <Link href="/" className="flex items-center space-x-2">
-          <Store className="h-6 w-6 text-#DAA03D " />
-          {/* <image href="https://ik.imagekit.io/adiiqr0k8/Tech%20e-commerce/icon.png?updatedAt=1754408747869" /> */}
-          <span className="font-bold text-xl">TECH Ecommerce</span>
+        <Link href="/" className="flex items-center gap-3 group">
+          {/* Reemplaza '/logo.png' con la ruta de tu logo */}
+          <img
+        src="https://ik.imagekit.io/adiiqr0k8/Tech%20e-commerce/logo_carrito.png?updatedAt=1754609734939"
+        alt="Logo"
+        className="h-8 w-auto object-contain transition-transform group-hover:scale-105"
+          />
+          <span className="font-semibold text-xl tracking-tight text-neutral-100 group-hover:text-gray-600 transition-colors">
+        TECH Ecommerce
+          </span>
         </Link>
 
-        {/* Navigation Links - Desktop */}
-        <nav className="hidden md:flex items-center space-x-6">
-          <Link href="/productos" className="text-sm font-medium transition-colors hover:text-primary">
-            Productos
+        {/* Navegación */}
+        <nav className="hidden md:flex items-center gap-8">
+          <Link
+        href="/productos"
+        className="text-base font-medium text-neutral-200 hover:text-yellow-400 transition-colors px-2 py-1 rounded-md hover:bg-neutral-700/60"
+          >
+        Productos
           </Link>
-          <Link href="/categorias" className="text-sm font-medium transition-colors hover:text-primary">
-            Categorías
+          <Link
+        href="/categorias"
+        className="text-base font-medium text-neutral-200 hover:text-yellow-400 transition-colors px-2 py-1 rounded-md hover:bg-neutral-700/60"
+          >
+        Categorías
           </Link>
         </nav>
 
-        {/* Right Side Actions */}
-        <div className="flex items-center space-x-2">
-          {/* Search Button */}
-          <Button variant="ghost" size="icon" className="hidden sm:flex">
-            <Search className="h-4 w-4" />
-            <span className="sr-only">Buscar</span>
+        {/* Acciones derechas */}
+        <div className="flex items-center gap-2">
+          <Button
+        variant="ghost"
+        size="icon"
+        className="hidden sm:flex hover:bg-neutral-700/60 text-neutral-300 hover:text-yellow-400 transition-colors"
+          >
+        <Search className="h-5 w-5" />
+        <span className="sr-only">Buscar</span>
           </Button>
 
-          {/* Conditional Rendering based on Authentication */}
-          {isAuthenticated ? (
-            <>
-              {/* Cart - Only show when authenticated */}
-              <Button variant="ghost" size="icon" className="relative" asChild>
-                <Link href="/carrito">
-                  <ShoppingCart className="h-4 w-4" />
-                  {cartItems > 0 && (
-                    <Badge
-                      variant="destructive"
-                      className="absolute -top-2 -right-2 h-5 w-5 flex items-center justify-center p-0 text-xs"
-                    >
-                      {cartItems}
-                    </Badge>
-                  )}
-                  <span className="sr-only">Carrito ({cartItems} items)</span>
-                </Link>
-              </Button>
+          <Button
+        variant="default"
+        size="sm"
+        className="hidden sm:flex bg-yellow-500 hover:bg-yellow-400 text-neutral-900 font-semibold transition-colors"
+        asChild
+          >
+        <Link href="/login">Iniciar Sesión</Link>
+          </Button>
 
-              {/* User Menu */}
-              <DropdownMenu>
-                <DropdownMenuTrigger asChild>
-                  <Button variant="ghost" size="icon" className="relative">
-                    <div className="h-8 w-8 rounded-full bg-primary text-primary-foreground flex items-center justify-center text-sm font-medium">
-                      {user?.avatar || "U"}
-                    </div>
-                    <span className="sr-only">Menú de usuario</span>
-                  </Button>
-                </DropdownMenuTrigger>
-                <DropdownMenuContent align="end" className="w-56">
-                  <DropdownMenuLabel>
-                    <div className="flex flex-col space-y-1">
-                      <p className="text-sm font-medium">{user?.name}</p>
-                      <p className="text-xs text-muted-foreground">{user?.email}</p>
-                    </div>
-                  </DropdownMenuLabel>
-                  <DropdownMenuSeparator />
-                  <DropdownMenuItem asChild>
-                    <Link href="/dashboard">
-                      <User className="mr-2 h-4 w-4" />
-                      Dashboard
-                    </Link>
-                  </DropdownMenuItem>
-                  <DropdownMenuItem asChild>
-                    <Link href="/perfil">
-                      <User className="mr-2 h-4 w-4" />
-                      Mi Perfil
-                    </Link>
-                  </DropdownMenuItem>
-                  <DropdownMenuItem asChild>
-                    <Link href="/pedidos">
-                      <ShoppingCart className="mr-2 h-4 w-4" />
-                      Mis Pedidos
-                    </Link>
-                  </DropdownMenuItem>
-                  <DropdownMenuSeparator />
-                  <DropdownMenuItem onClick={logout} className="text-red-600">
-                    Cerrar Sesión
-                  </DropdownMenuItem>
-                </DropdownMenuContent>
-              </DropdownMenu>
-            </>
-          ) : (
-            <>
-              {/* Login and Register buttons - Only show when not authenticated */}
-              <Button variant="ghost" size="sm" onClick={login} className="hidden sm:flex">
-                Iniciar Sesión
-              </Button>
-              <Button size="sm" asChild className="hidden sm:flex">
-                <Link href="/register">Registrarse</Link>
-              </Button>
-            </>
-          )}
+          <Button
+        size="sm"
+        variant="outline"
+        className="hidden sm:flex border-neutral-500 text-neutral-200 hover:bg-neutral-700/60 hover:text-yellow-400 transition-colors"
+        asChild
+          >
+        <Link href="/register">Registrarse</Link>
+          </Button>
 
-          {/* Mobile Menu */}
+          {/* Menú móvil simplificado */}
           <Sheet>
-            <SheetTrigger asChild>
-              <Button variant="ghost" size="icon" className="md:hidden">
-                <Menu className="h-4 w-4" />
-                <span className="sr-only">Abrir menú</span>
-              </Button>
-            </SheetTrigger>
-            <SheetContent side="right" className="w-[300px] sm:w-[400px]">
-              <div className="flex flex-col space-y-4 mt-4">
-                {/* Logo en mobile */}
-                <div className="flex items-center space-x-2 pb-4 border-b">
-                  <Store className="h-6 w-6" />
-                  <span className="font-bold text-xl">TiendaApp</span>
-                </div>
-
-                {/* Mobile Navigation */}
-                <div className="flex flex-col space-y-2">
-                  <Link
-                    href="/productos"
-                    className="text-sm font-medium py-3 px-3 rounded-md hover:bg-accent transition-colors"
-                  >
-                    Productos
-                  </Link>
-                  <Link
-                    href="/categorias"
-                    className="text-sm font-medium py-3 px-3 rounded-md hover:bg-accent transition-colors"
-                  >
-                    Categorías
-                  </Link>
-                  <Link
-                    href="/buscar"
-                    className="text-sm font-medium py-3 px-3 rounded-md hover:bg-accent transition-colors"
-                  >
-                    <Search className="inline mr-2 h-4 w-4" />
-                    Buscar
-                  </Link>
-                </div>
-
-                <div className="border-t pt-4">
-                  {isAuthenticated ? (
-                    <div className="flex flex-col space-y-2">
-                      <div className="flex items-center space-x-3 py-3 px-3 bg-accent/50 rounded-md mb-2">
-                        <div className="h-10 w-10 rounded-full bg-primary text-primary-foreground flex items-center justify-center text-sm font-medium">
-                          {user?.avatar || "U"}
-                        </div>
-                        <div>
-                          <p className="text-sm font-medium">{user?.name}</p>
-                          <p className="text-xs text-muted-foreground">{user?.email}</p>
-                        </div>
-                      </div>
-                      <Link
-                        href="/carrito"
-                        className="flex items-center space-x-3 text-sm font-medium py-3 px-3 rounded-md hover:bg-accent transition-colors"
-                      >
-                        <ShoppingCart className="h-4 w-4" />
-                        <span>Carrito</span>
-                        <Badge variant="secondary" className="ml-auto">
-                          {cartItems}
-                        </Badge>
-                      </Link>
-                      <Link
-                        href="/dashboard"
-                        className="flex items-center space-x-3 text-sm font-medium py-3 px-3 rounded-md hover:bg-accent transition-colors"
-                      >
-                        <User className="h-4 w-4" />
-                        <span>Dashboard</span>
-                      </Link>
-                      <Link
-                        href="/perfil"
-                        className="flex items-center space-x-3 text-sm font-medium py-3 px-3 rounded-md hover:bg-accent transition-colors"
-                      >
-                        <User className="h-4 w-4" />
-                        <span>Mi Perfil</span>
-                      </Link>
-                      <Link
-                        href="/pedidos"
-                        className="flex items-center space-x-3 text-sm font-medium py-3 px-3 rounded-md hover:bg-accent transition-colors"
-                      >
-                        <ShoppingCart className="h-4 w-4" />
-                        <span>Mis Pedidos</span>
-                      </Link>
-                      <Button
-                        variant="ghost"
-                        onClick={logout}
-                        className="justify-start text-red-600 hover:text-red-600 hover:bg-red-50 mt-4"
-                      >
-                        Cerrar Sesión
-                      </Button>
-                    </div>
-                  ) : (
-                    <div className="flex flex-col space-y-3">
-                      <Button onClick={login} className="justify-start h-12">
-                        Iniciar Sesión
-                      </Button>
-                      <Button variant="outline" className="justify-start h-12 bg-transparent" asChild>
-                        <Link href="/register">Registrarse</Link>
-                      </Button>
-                    </div>
-                  )}
-                </div>
-              </div>
-            </SheetContent>
+        <SheetTrigger asChild>
+          <Button
+            variant="ghost"
+            size="icon"
+            className="md:hidden hover:bg-neutral-700/60 text-neutral-300 hover:text-yellow-400 transition-colors"
+          >
+            <Menu className="h-5 w-5" />
+          </Button>
+        </SheetTrigger>
+        <SheetContent side="right" className="w-[300px] sm:w-[400px] bg-gradient-to-b from-neutral-900 via-neutral-800 to-neutral-700/90 border-l border-neutral-700 font-inter">
+          <div className="flex flex-col space-y-5 mt-6">
+            <div className="flex items-center gap-3 pb-4 border-b border-neutral-700">
+          <img
+            src="/logo.png"
+            alt="Logo"
+            className="h-8 w-auto object-contain"
+          />
+          <span className="font-semibold text-xl tracking-tight text-neutral-100">
+            TECH Ecommerce
+          </span>
+            </div>
+            <div className="flex flex-col gap-2">
+          <Link
+            href="/productos"
+            className="text-base font-medium text-neutral-200 hover:text-yellow-400 transition-colors py-3 px-3 rounded-md hover:bg-neutral-700/60"
+          >
+            Productos
+          </Link>
+          <Link
+            href="/categorias"
+            className="text-base font-medium text-neutral-200 hover:text-yellow-400 transition-colors py-3 px-3 rounded-md hover:bg-neutral-700/60"
+          >
+            Categorías
+          </Link>
+            </div>
+            <div className="border-t border-neutral-700 pt-4 flex flex-col gap-3">
+          <Button
+            variant="default"
+            className="justify-start h-12 bg-yellow-500 hover:bg-yellow-400 text-neutral-900 font-semibold transition-colors"
+            asChild
+          >
+            <Link href="/login">Iniciar Sesión</Link>
+          </Button>
+          <Button
+            variant="outline"
+            className="justify-start h-12 border-neutral-500 text-neutral-200 hover:bg-neutral-700/60 hover:text-yellow-400 transition-colors"
+            asChild
+          >
+            <Link href="/register">Registrarse</Link>
+          </Button>
+            </div>
+          </div>
+        </SheetContent>
           </Sheet>
         </div>
       </div>
     </header>
-  )
+  );
 }

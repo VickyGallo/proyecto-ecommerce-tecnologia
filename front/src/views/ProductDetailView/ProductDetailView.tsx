@@ -1,14 +1,53 @@
+'use client'
+
+import { useAuth } from '@/context/AuthContext'
 import { IProduct } from '@/types'
 import React from 'react'
 
 const ProductDetailView: React.FC<IProduct> = ({name, description, price, image, stock}) => {
+  const {userData} = useAuth();
+const handleAddToCart = () => {
+  if(!userData?.token) {
+    alert("You must be logged to add products")
+  }else {
+    alert("Product added to your cart")
+  }
+
+}
+
   return (
     <div>
-      <h1>{name}</h1>
-      <img src={image} alt={name} />
+      <div className="max-w-md mx-auto bg-white rounded-xl shadow-md overflow-hidden p-6 flex flex-col items-center space-y-4">
+        <h1 className="text-4xl font-extrabold text-neutral-600 mb-2 flex items-center gap-2">
+          <svg className="w-8 h-8 text-neutral-400" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+        <path strokeLinecap="round" strokeLinejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          {name}
+        </h1>
+        <img
+          src={image}
+          alt={name}
+          className="w-64 h-64 object-cover rounded-lg shadow-sm border"
+        />
+        <p className="text-neutral-700 text-lg text-center">{description}</p>
+        <div className="flex justify-between w-full mt-2">
+          <span className="text-xl font-semibold text-green-600">Price: ${price}</span>
+          <span className={`text-sm font-medium ${stock > 0 ? 'text-neutral-600' : 'text-red-500'}`}>
+        Stock: {stock}
+          </span>
+        </div>
+        <button
+          onClick={handleAddToCart}
+          className="mt-4 w-full bg-neutral-600 hover:bg-neutral-700 text-white font-bold py-2 px-4 rounded transition-colors"
+        >
+          Add to cart
+        </button>
+      </div>
+      {/* <img src={image} alt={name} />
       <p>{description}</p>
       <p>Price: ${price}</p>
       <p>Stock: {stock}</p>
+      <button onClick={handleAddToCart}>Add to cart</button> */}
     </div>
   )
 }
