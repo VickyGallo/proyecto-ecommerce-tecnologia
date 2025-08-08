@@ -6,19 +6,26 @@ import React, { createContext, useContext, useEffect, useState } from "react";
 export interface IAuthContextProps {
     userData: IUserSession | null;
     setUserData: (userData: IUserSession | null ) => void
+    logout: () => void;
 }
 
 export const AuthContext = createContext<IAuthContextProps>({
     userData: null,
-    setUserData: () => {}
+    setUserData: () => {},
+     logout: () => {}
 });
-
+ 
 export interface AuthProviderProps {
     children: React.ReactNode
 }
 
 export const AuthProvider: React.FC<AuthProviderProps> = ({children}) => {
     const [userData, setUserData] = useState<IUserSession | null>(null);
+
+     const logout = () => {
+    localStorage.removeItem("userSession");
+    setUserData(null);
+  };
 
     useEffect(() => {
         if(userData){
@@ -32,7 +39,7 @@ setUserData(userData)
     }, [])
 
     return (
-        <AuthContext.Provider value={{userData, setUserData}}>
+        <AuthContext.Provider value={{userData, setUserData, logout}}>
             {children}
         </AuthContext.Provider>
     )
