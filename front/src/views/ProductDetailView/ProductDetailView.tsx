@@ -3,28 +3,40 @@
 import { useAuth } from '@/context/AuthContext'
 import { IProduct } from '@/types'
 import { useRouter } from 'next/navigation'
-import React from 'react'
+import React, { useEffect, useState } from 'react'
 
 const ProductDetailView: React.FC<IProduct> = ({id, name, description, price, image, stock, categoryId}) => {
   const router = useRouter()
+  const [productExist, setProductExist] = useState();
   const {userData} = useAuth();
 const handleAddToCart = () => {
   if(!userData?.token) {
     alert("You must be logged to add products")
   }else {
     const cart = JSON.parse(localStorage.getItem("cart") || "[]");
-    cart.push({
-      id, 
-      name, 
-      description, 
-      price, 
-      image, 
-      stock, 
-      categoryId
-    })
-localStorage.setItem("cart", JSON.stringify(cart))
-router.push("/cart")
-    alert("Product added to your cart")
+const productExist = cart.some((item) => {
+  if(item.id === id) return true
+  return false;
+})
+
+if(productExist) {
+  setProductExist(productExist)
+  alert("This product already in cart")
+} else {
+  cart.push({
+    id, 
+    name, 
+    description, 
+    price, 
+    image, 
+    stock, 
+    categoryId
+  })
+  localStorage.setItem("cart", JSON.stringify(cart))
+  router.push("/cart")
+  alert("Product added to your cart")
+}
+
   }
 
 }
@@ -50,7 +62,7 @@ router.push("/cart")
         Stock: {stock}
           </span>
         </div>
-        <button
+        <button disabled={productExist}
           onClick={handleAddToCart}
           className="mt-4 w-full bg-neutral-600 hover:bg-neutral-700 text-white font-bold py-2 px-4 rounded transition-colors"
         >

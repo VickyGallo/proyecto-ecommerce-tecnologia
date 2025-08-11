@@ -30,7 +30,7 @@ export default function NotFound() {
       <div className="flex flex-col sm:flex-row gap-4">
 
         <Link
-          href="/page"
+          href="/"
           className="border border-black text-black px-6 py-3 rounded-full hover:bg-black hover:text-white transition"
         >
           Volver al Home

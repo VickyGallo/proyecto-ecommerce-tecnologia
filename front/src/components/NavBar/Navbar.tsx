@@ -19,7 +19,6 @@ export default function Navbar() {
   return (
     <header className="w-full border-b bg-gradient-to-r from-neutral-900 via-neutral-800 to-neutral-700/90 backdrop-blur supports-[backdrop-filter]:bg-neutral-800/60 shadow-md">
       <div className="flex h-16 items-center justify-between px-6 md:px-10 font-inter">
-        {/* Logo */}
         <Link href="/" className="flex items-center gap-3 group">
           <img
             src="https://ik.imagekit.io/adiiqr0k8/Tech%20e-commerce/logo_carrito.png?updatedAt=1754609734939"
@@ -30,8 +29,7 @@ export default function Navbar() {
             TECH Ecommerce
           </span>
         </Link>
-
-        {/* Navegación */}
+{/* 
         <nav className="hidden md:flex items-center gap-8">
           <Link
             href="/productos"
@@ -45,9 +43,9 @@ export default function Navbar() {
           >
             Categorías
           </Link>
-        </nav>
+        </nav> */}
 
-        {/* Acciones derecha */}
+
         <div className="flex items-center gap-2">
           <Button
             variant="ghost"
@@ -60,7 +58,7 @@ export default function Navbar() {
 
           {userData ? (
             <>
-              {/* DASHBOARD */}
+
               <Button
                 variant="ghost"
                 size="icon"
@@ -73,7 +71,7 @@ export default function Navbar() {
                 </Link>
               </Button>
 
-              {/* CARRITO */}
+
               <Button
                 variant="ghost"
                 size="icon"

@@ -28,21 +28,31 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({children}) => {
   };
 
     useEffect(() => {
-        if(userData){
-            localStorage.setItem("userSession", JSON.stringify({toke: userData.token, user: userData.user}))
+    if (userData?.token) {
+      localStorage.setItem("userSession", JSON.stringify(userData));
+    }
+  }, [userData]);
+
+  useEffect(() => {
+    try {
+      const stored = localStorage.getItem("userSession");
+      if (stored) {
+        const parsed = JSON.parse(stored);
+        if (parsed?.token) {
+          setUserData(parsed);
         }
-    }, [userData])
+      }
+    } catch (err) {
+      console.error("Error leyendo userSession:", err);
+      localStorage.removeItem("userSession");
+    }
+  }, []);
 
-    useEffect(() => {
-const userData = JSON.parse(localStorage.getItem("userSession")!)
-setUserData(userData)
-    }, [])
-
-    return (
-        <AuthContext.Provider value={{userData, setUserData, logout}}>
-            {children}
-        </AuthContext.Provider>
-    )
-}
+  return (
+    <AuthContext.Provider value={{ userData, setUserData, logout }}>
+      {children}
+    </AuthContext.Provider>
+  );
+};
 
 export const useAuth = () => useContext(AuthContext);

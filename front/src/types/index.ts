@@ -57,10 +57,10 @@ export interface ILoginPorpsErrors  {
 // }
 
 export interface IOrder {
-  userId: number;
+  id: number;
   status: string; 
   date: Date;
-  products: IProduct[];
+  products: IProduct[]; 
 }
 
 export interface IUserSession {
