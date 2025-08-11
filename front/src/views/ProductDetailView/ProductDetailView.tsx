@@ -2,14 +2,28 @@
 
 import { useAuth } from '@/context/AuthContext'
 import { IProduct } from '@/types'
+import { useRouter } from 'next/navigation'
 import React from 'react'
 
-const ProductDetailView: React.FC<IProduct> = ({name, description, price, image, stock}) => {
+const ProductDetailView: React.FC<IProduct> = ({id, name, description, price, image, stock, categoryId}) => {
+  const router = useRouter()
   const {userData} = useAuth();
 const handleAddToCart = () => {
   if(!userData?.token) {
     alert("You must be logged to add products")
   }else {
+    const cart = JSON.parse(localStorage.getItem("cart") || "[]");
+    cart.push({
+      id, 
+      name, 
+      description, 
+      price, 
+      image, 
+      stock, 
+      categoryId
+    })
+localStorage.setItem("cart", JSON.stringify(cart))
+router.push("/cart")
     alert("Product added to your cart")
   }
 

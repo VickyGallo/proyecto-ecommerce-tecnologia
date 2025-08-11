@@ -1,0 +1,25 @@
+
+const APIURL = process.env.NEXT_PUBLIC_API_URL;
+
+export async function createOrder(token: string, products: number[]) {
+  try {
+    const response = await fetch(`${APIURL}/orders`, {
+      method: "POST",
+      headers: {
+        "Content-type": "application/json",
+        Authorization: token
+      },
+      body: JSON.stringify({products}),
+    });
+    if(response.ok) {
+        alert("La comopra se realizo con exito")
+        return response.json()
+    } else {
+        alert("La compra no se pudo realizar")
+    }
+    
+  } catch (error: any) {
+    alert("Fallo al registrar la compra" + error);
+    throw new Error(error);
+  }
+}

@@ -32,9 +32,9 @@ const Footer = () => {
         </div>
       </div>
 
-      <div className="mt-6 text-center text-sm text-gray-400">
-        © 2025 Diavet Vita. Todos los derechos reservados.
-      </div>
+      {/* <div className="mt-6 text-center text-sm text-gray-400">
+        © 2025 TECH Ecommerce. Todos los derechos reservados.
+      </div> */}
     </footer>
   );
 };
