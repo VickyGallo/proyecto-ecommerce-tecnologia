@@ -12,7 +12,8 @@ export interface IAuthContextProps {
 export const AuthContext = createContext<IAuthContextProps>({
     userData: null,
     setUserData: () => {},
-     logout: () => {}
+     logout: () => {},
+     
 });
  
 export interface AuthProviderProps {

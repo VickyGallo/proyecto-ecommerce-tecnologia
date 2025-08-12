@@ -32,8 +32,8 @@ const LoginView = () => {
         }}
      >
         {({ errors}) => (
-        <Form className="flex flex-col gap-6 max-w-sm mx-auto bg-neutral-900 p-8 rounded-lg shadow-lg">
-          <h2 className="text-2xl font-semibold text-gray-100 mb-2 text-center">Iniciar sesión</h2>
+        <Form className="flex flex-col gap-6 max-w-sm mx-auto bg-neutral-800 p-8 rounded-lg shadow-lg">
+          <h2 className="text-2xl font-semibold text-yellow-700 mb-2 text-center">Iniciar sesión</h2>
           <div className="flex flex-col gap-2">
             <label className="text-gray-300" htmlFor="email">Email</label>
             <Field
@@ -41,7 +41,7 @@ const LoginView = () => {
               name="email"
               id="email"
               placeholder="example@mail.com"
-              className="px-3 py-2 rounded bg-neutral-800 text-gray-100 border border-gray-700 focus:outline-none focus:ring-2 focus:ring-gray-500"
+              className="px-3 py-2 rounded bg-neutral-900 text-gray-100 border border-gray-700 focus:outline-none focus:ring-2 focus:ring-gray-500"
             />
             <ErrorMessage name="email" component="div" className="text-sm text-red-400" />
           </div>
@@ -52,14 +52,14 @@ const LoginView = () => {
               name="password"
               id="password"
               placeholder="********"
-              className="px-3 py-2 rounded bg-neutral-800 text-gray-100 border border-gray-700 focus:outline-none focus:ring-2 focus:ring-gray-500"
+              className="px-3 py-2 rounded bg-neutral-900 text-gray-100 border border-gray-700 focus:outline-none focus:ring-2 focus:ring-gray-500"
             />
             <ErrorMessage name="password" component="div" className="text-sm text-red-400" />
           </div>
           <button
             type="submit"
             disabled={errors.password || errors.email ? true : false}
-            className="w-full py-2 rounded bg-neutral-700 text-gray-100 font-medium hover:bg-gray-600 transition-colors disabled:opacity-50"
+            className="w-full py-2 rounded bg-yellow-700 text-gray-100 font-medium hover:bg-gray-600 transition-colors disabled:opacity-50"
           >
             Ingresar
           </button>

@@ -1,13 +1,32 @@
-import { ICardProps } from "./types"
+import { ICardProps } from "./types";
 
-export const ProductCard: React.FC<ICardProps> = ({name, price, image}) => {
+export const ProductCard: React.FC<ICardProps> = ({ name, price, image }) => {
   return (
-    <div className="flex-col min-w-[300px] min-h-[300px] flex items-center justify-center p-2 rounded-2xl border-neutral-900">
-        <h1>{name}</h1>
-        <img className="h-auto w-full max-w-[160px]" src={image} alt="Img del producto" />
-        <p>Price: ${price}</p>
-    </div>
-  )
-}
+    <div className="flex flex-col items-center justify-between p-4 rounded-2xl bg-neutral-800 border border-neutral-800 shadow-lg hover:shadow-yellow-500/20 hover:scale-105 transition-transform duration-300 w-full max-w-[300px]">
+      
+      {/* Imagen */}
+      <img
+        className="h-40 w-auto object-contain mb-4"
+        src={image}
+        alt={`Imagen de ${name}`}
+      />
 
-export default ProductCard
+      {/* Nombre */}
+      <h1 className="text-lg font-semibold text-white text-center mb-2">
+        {name}
+      </h1>
+
+      {/* Precio */}
+      <p className="text-yellow-500 font-bold text-lg mb-4">
+        ${price}
+      </p>
+
+      {/* Botón */}
+      <button className="w-full bg-yellow-500 text-neutral-900 font-semibold py-2 rounded-lg hover:bg-yellow-400 transition-colors">
+        Agregar al Carrito
+      </button>
+    </div>
+  );
+};
+
+export default ProductCard;

@@ -14,7 +14,7 @@ const handleAddToCart = () => {
     alert("You must be logged to add products")
   }else {
     const cart = JSON.parse(localStorage.getItem("cart") || "[]");
-const productExist = cart.some((item) => {
+const productExist = cart.some((item: any) => {
   if(item.id === id) return true
   return false;
 })
@@ -57,14 +57,14 @@ if(productExist) {
         />
         <p className="text-neutral-700 text-lg text-center">{description}</p>
         <div className="flex justify-between w-full mt-2">
-          <span className="text-xl font-semibold text-green-600">Price: ${price}</span>
-          <span className={`text-sm font-medium ${stock > 0 ? 'text-neutral-600' : 'text-red-500'}`}>
+          <span className="text-xl font-semibold text-yellow-600">Price: ${price}</span>
+          <span className={`text-sm font-medium ${stock > 0 ? 'text-neutral-800' : 'text-red-500'}`}>
         Stock: {stock}
           </span>
         </div>
         <button disabled={productExist}
           onClick={handleAddToCart}
-          className="mt-4 w-full bg-neutral-600 hover:bg-neutral-700 text-white font-bold py-2 px-4 rounded transition-colors"
+          className="mt-4 w-full bg-neutral-600 hover:bg-neutral-700 text-yellow font-bold py-2 px-4 rounded transition-colors"
         >
           Add to cart
         </button>

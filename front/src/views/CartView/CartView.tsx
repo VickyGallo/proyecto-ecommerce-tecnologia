@@ -5,6 +5,7 @@ import { createOrder } from "@/services/ordersServices";
 import { IProduct } from "@/types";
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { Star } from "lucide-react";
 
 const CartView = () => {
   const { userData } = useAuth();
@@ -53,14 +54,22 @@ const CartView = () => {
 
   return (
     <div className="max-w-5xl mx-auto px-4 py-8">
-      <h1 className="text-3xl font-bold text-gray-800 mb-6">Tu Carrito</h1>
+      <h1 className="text-3xl font-bold text-yellow-800 mb-6">Tu Carrito</h1>
+
+       {/* Mensaje de usuario premium */}
+      {/* {cart.length > 3 && (
+        <div className="flex items-center justify-center mb-6 bg-yellow-100 text-yellow-800 px-4 py-2 rounded-lg shadow-md">
+          <Star className="w-5 h-5 mr-2 text-yellow-500" />
+          <span className="font-semibold">USUARIO PREMIUM</span>
+        </div>
+      )} */}
 
       {cart.length ? (
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {cart.map((product) => (
             <div
               key={product.id}
-              className="bg-white shadow-md rounded-xl p-4 flex flex-col justify-between border border-gray-200 hover:shadow-lg transition-shadow"
+              className="bg-neutral-200 shadow-md rounded-xl p-4 flex flex-col justify-between border border-gray-300 hover:shadow-lg transition-shadow"
             >
               <div className="flex items-center gap-4">
     {product.image && (
@@ -77,7 +86,7 @@ const CartView = () => {
   </div>
               <button
                 onClick={() => handleDelete(product.id)}
-                className="mt-4 flex items-center gap-2 text-red-500 hover:text-red-600 transition-colors"
+                className="mt-4 flex items-center gap-2 text-yellow-900 hover:text-red-600 transition-colors"
               >
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
@@ -102,8 +111,8 @@ const CartView = () => {
           ))}
         </div>
       ) : (
-        <div className="text-center py-12 bg-white rounded-xl shadow-sm border border-gray-200">
-          <p className="text-gray-500 text-lg">No tienes productos en el carrito</p>
+        <div className="text-center py-12 font-semibold ">
+          <p className="text-gray-900 text-lg">No tienes productos en el carrito</p>
         </div>
       )}
 
@@ -117,19 +126,19 @@ const CartView = () => {
           <div className="flex flex-wrap gap-4">
   <button
     onClick={handleCheckout}
-    className="bg-primary text-white px-6 py-2 rounded-lg hover:bg-primary/90 transition-colors"
+    className="bg-neutral-600 text-white px-6 py-2 rounded-lg hover:bg-primary/90 transition-colors"
   >
     Confirmar Compra
   </button>
   <button
     onClick={handleClearCart}
-    className="bg-gray-200 text-gray-700 px-6 py-2 rounded-lg hover:bg-gray-300 transition-colors"
+    className="bg-neutral-800 text-neutral-400 px-6 py-2 rounded-lg hover:bg-red-900 transition-colors"
   >
     Vaciar Carrito
   </button>
   <Link
     href="/"
-    className="bg-blue-100 text-blue-700 px-6 py-2 rounded-lg hover:bg-blue-200 transition-colors"
+    className="bg-yellow-800 text-neutral-900 px-6 py-2 rounded-lg hover:bg-yellow-500 transition-colors"
   >
     Seguir Comprando
   </Link>
