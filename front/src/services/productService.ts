@@ -24,4 +24,10 @@ export async function getProductDB(): Promise<IProduct[]> {
             throw new Error (error)
         }
     }
+
+    export async function getProductsByCategoryId(categoryId?: number): Promise<IProduct[]> {
+  const allProducts = await getProductDB();
+  if (!categoryId) return allProducts;
+  return allProducts.filter((p) => p.categoryId === categoryId);
+}
     

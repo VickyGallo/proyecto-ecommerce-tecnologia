@@ -4,6 +4,7 @@ import { useAuth } from '@/context/AuthContext'
 import { IProduct } from '@/types'
 import { useRouter } from 'next/navigation'
 import React, { useEffect, useState } from 'react'
+import Link from "next/link";
 
 const ProductDetailView: React.FC<IProduct> = ({id, name, description, price, image, stock, categoryId}) => {
   const router = useRouter()
@@ -68,6 +69,12 @@ if(productExist) {
         >
           Add to cart
         </button>
+         <Link
+    href="/"
+    className="bg-yellow-800 text-neutral-900 px-6 py-2 rounded-lg hover:bg-yellow-500 transition-colors"
+  >
+    Seguir Comprando
+  </Link>
       </div>
       {/* <img src={image} alt={name} />
       <p>{description}</p>

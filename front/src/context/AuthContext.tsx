@@ -2,6 +2,8 @@
 
 import { IUserSession } from "@/types";
 import React, { createContext, useContext, useEffect, useState } from "react";
+import Cookies from "js-cookie"
+import { useRouter } from "next/navigation";
 
 export interface IAuthContextProps {
     userData: IUserSession | null;
@@ -21,16 +23,21 @@ export interface AuthProviderProps {
 }
 
 export const AuthProvider: React.FC<AuthProviderProps> = ({children}) => {
-    const [userData, setUserData] = useState<IUserSession | null>(null);
-
+  const router = useRouter();
+     const [userData, setUserData] = useState<IUserSession | null>(null);
      const logout = () => {
+       router.push("/")
+       alert("Has cerrado sesion")
+       setUserData(null);
     localStorage.removeItem("userSession");
-    setUserData(null);
+    Cookies.remove("userSession")
+    localStorage.removeItem("cart")
   };
 
     useEffect(() => {
     if (userData?.token) {
-      localStorage.setItem("userSession", JSON.stringify(userData));
+      localStorage.setItem("userSession", JSON.stringify({token: userData.token, user: userData.user}))
+      Cookies.set("userSession", JSON.stringify({token: userData.token, user: userData.user}));
     }
   }, [userData]);
 
