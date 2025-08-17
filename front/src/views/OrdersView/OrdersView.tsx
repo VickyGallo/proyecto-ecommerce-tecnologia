@@ -34,15 +34,15 @@ const OrdersView = () => {
         >
           Ir al Perfil
         </Link>
-      </div>
+        
+  <Link
+    href="/"
+    className="bg-yellow-700 text-neutral-900 px-6 py-2 rounded-lg hover:bg-yellow-500 transition-colors"
+  >
+    Seguir Comprando
+  </Link>
 
-      {/* Mensaje de usuario premium */}
-      {/* {orders.length > 3 && (
-        <div className="flex items-center justify-center mb-6 bg-yellow-100 text-yellow-800 px-4 py-2 rounded-lg shadow-md">
-          <Star className="w-5 h-5 mr-2 text-yellow-500" />
-          <span className="font-semibold">USUARIO PREMIUM</span>
-        </div>
-      )} */}
+      </div>
 
       {orders.length ? (
         <div className="grid gap-6">

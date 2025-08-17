@@ -1,35 +1,22 @@
 // 'use client'
 
 import CardList from "@/components/CardList/CardList";
-//import { Hamburger } from "lucide-react";
-//import { useEffect, useState } from "react";
-
+import Hero from "@/components/Hero/Hero";
 
 export default function Home() {
-//EL CODIGO COMENTADO ES PARA LA EL RESPONSIVE
-//  const [isMobile, setIsMobile] = useState(false)
- 
-    // const handleResize = () => {
-    //  if(window.innerWidth < 720 ) {
-   //     setIsMobile(true)
-   //   } else {
-   //     setIsMobile(false)
-    //  }
-   //  }
-
-    // useEffect(() => {
-    //  window.addEventListener("resize", handleResize)
-    // })
   return (
-//<div className="bg-neutral-400 w-1/2 xl:bg-neutral-100 xl:w-full">
-//{
- // isMobile === true ? (<>SOY MOBILE </>) : (<> NO SOY MOBILE </>)
-//}
-//<h1>Content Resposive</h1>
+    <>
+      {/* Sección Hero */}
+      <Hero 
+        title="Bienvenido a Tech Ecommerce"
+        subtitle="Productos de ultima generacion"
+        ctaHref="/register"
+      />
 
-//</div>
- 
-// <Landing />
- <CardList />
+      {/* Sección principal con productos */}
+      <main className="px-4 md:px-6">
+        <CardList />
+      </main>
+    </>
   );
 }

@@ -6,6 +6,7 @@ import { Menu, ShoppingCart, User, Search, LogOut } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
 import { Button } from "../Button/Button";
 import { Sheet, SheetContent, SheetTrigger } from "../Sheet/Sheet";
+import Searchbar from "../Searchbar/Searchbar";
 
 export default function Navbar() {
   const { userData, logout } = useAuth();
@@ -44,17 +45,24 @@ export default function Navbar() {
             Categorías
           </Link>
         </nav> */}
-
+<div className="flex flex-col items-center gap-4 justify-center">
+<Searchbar />
+{/* <div>
+  <Link href="/products/1">Cellphone</Link>
+  <Link href="/products/2">Laptops</Link>
+  <Link href="/products/3">Headsphones</Link>
+</div> */}
+</div>
 
         <div className="flex items-center gap-2">
-          <Button
+          {/* <Button
             variant="ghost"
             size="icon"
             className="hidden sm:flex hover:bg-neutral-700/60 text-neutral-300 hover:text-yellow-400 transition-colors"
           >
             <Search className="h-5 w-5" />
             <span className="sr-only">Buscar</span>
-          </Button>
+          </Button> */}
 
           {userData ? (
             <>
@@ -143,7 +151,7 @@ export default function Navbar() {
                     TECH Ecommerce
                   </span>
                 </div>
-                <div className="flex flex-col gap-2">
+                {/* <div className="flex flex-col gap-2">
                   <Link
                     href="/productos"
                     className="text-base font-medium text-neutral-200 hover:text-yellow-400 transition-colors py-3 px-3 rounded-md hover:bg-neutral-700/60"
@@ -156,7 +164,7 @@ export default function Navbar() {
                   >
                     Categorías
                   </Link>
-                </div>
+                </div> */}
 
                 <div className="border-t border-neutral-700 pt-4 flex flex-col gap-3">
                   {userData ? (

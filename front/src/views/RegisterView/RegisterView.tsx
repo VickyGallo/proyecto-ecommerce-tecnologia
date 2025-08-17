@@ -17,7 +17,7 @@ const RegisterView = () => {
        onSubmit={async (values, { setSubmitting }) => {
           try {
             await register(values)
-            router.push("/login") // 👈 Redirige al login tras registro exitoso
+            router.push("/login")
           } catch (error) {
             console.error("Error al registrar:", error)
           } finally {
@@ -41,7 +41,7 @@ const RegisterView = () => {
               <ErrorMessage name="email" component="div" className="text-red-400 text-sm mt-1" />
             </div>
             <div className="mb-4">
-              <label className="block text-gray-300 mb-1">Password:</label>
+              <label className="block text-gray-300 mb-1">Contraseña:</label>
               <Field
                 type="password"
                 name="password"
@@ -51,7 +51,7 @@ const RegisterView = () => {
               <ErrorMessage name="password" component="div" className="text-red-400 text-sm mt-1" />
             </div>
             <div className="mb-4">
-              <label className="block text-gray-300 mb-1">Name:</label>
+              <label className="block text-gray-300 mb-1">Nombre:</label>
               <Field
                 type="text"
                 name="name"
@@ -61,7 +61,7 @@ const RegisterView = () => {
               <ErrorMessage name="name" component="div" className="text-red-400 text-sm mt-1" />
             </div>
             <div className="mb-4">
-              <label className="block text-gray-300 mb-1">Address:</label>
+              <label className="block text-gray-300 mb-1">Direccion:</label>
               <Field
                 type="text"
                 name="address"
@@ -71,7 +71,7 @@ const RegisterView = () => {
               <ErrorMessage name="address" component="div" className="text-red-400 text-sm mt-1" />
             </div>
             <div className="mb-6">
-              <label className="block text-gray-300 mb-1">Phone:</label>
+              <label className="block text-gray-300 mb-1">Telefono:</label>
               <Field
                 type="text"
                 name="phone"
@@ -84,7 +84,7 @@ const RegisterView = () => {
               type="submit"
               className="w-full py-2 rounded bg-yellow-600 text-gray-100 font-semibold hover:bg-gray-500 transition-colors"
             >
-              Submit
+              Registrar
             </button>
           </Form>
         </div>

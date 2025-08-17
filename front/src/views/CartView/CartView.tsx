@@ -12,7 +12,6 @@ const CartView = () => {
   const [cart, setCart] = useState<IProduct[]>([]);
   const [totalCart, setTotalCart] = useState<number>(0);
 
-  // Recalcular total
   const calculateTotal = (products: IProduct[]) => {
     const total = products.reduce((acc, product) => acc + product.price, 0);
     setTotalCart(total);
@@ -55,14 +54,6 @@ const CartView = () => {
   return (
     <div className="max-w-5xl mx-auto px-4 py-8">
       <h1 className="text-3xl font-bold text-yellow-800 mb-6">Tu Carrito</h1>
-
-       {/* Mensaje de usuario premium */}
-      {/* {cart.length > 3 && (
-        <div className="flex items-center justify-center mb-6 bg-yellow-100 text-yellow-800 px-4 py-2 rounded-lg shadow-md">
-          <Star className="w-5 h-5 mr-2 text-yellow-500" />
-          <span className="font-semibold">USUARIO PREMIUM</span>
-        </div>
-      )} */}
 
       {cart.length ? (
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -123,7 +114,7 @@ const CartView = () => {
               Total: <span className="text-primary font-bold">${totalCart}</span>
             </p>
           </div>
-          <div className="flex flex-wrap gap-4">
+         <div className="flex flex-wrap gap-4">
   <button
     onClick={handleCheckout}
     className="bg-neutral-600 text-white px-6 py-2 rounded-lg hover:bg-primary/90 transition-colors"
@@ -136,6 +127,12 @@ const CartView = () => {
   >
     Vaciar Carrito
   </button>
+  
+</div>
+
+        </div>
+      )}
+      <div className="mt-6 text-center">
   <Link
     href="/"
     className="bg-yellow-800 text-neutral-900 px-6 py-2 rounded-lg hover:bg-yellow-500 transition-colors"
@@ -143,9 +140,6 @@ const CartView = () => {
     Seguir Comprando
   </Link>
 </div>
-
-        </div>
-      )}
     </div>
   );
 };

@@ -12,7 +12,7 @@ const ProductDetailView: React.FC<IProduct> = ({id, name, description, price, im
   const {userData} = useAuth();
 const handleAddToCart = () => {
   if(!userData?.token) {
-    alert("You must be logged to add products")
+    alert("Debes estar logueado para agregar productos")
   }else {
     const cart = JSON.parse(localStorage.getItem("cart") || "[]");
 const productExist = cart.some((item: any) => {
@@ -22,7 +22,7 @@ const productExist = cart.some((item: any) => {
 
 if(productExist) {
   setProductExist(productExist)
-  alert("This product already in cart")
+  alert("Ya existe este producto en tu carrito")
 } else {
   cart.push({
     id, 
@@ -35,7 +35,7 @@ if(productExist) {
   })
   localStorage.setItem("cart", JSON.stringify(cart))
   router.push("/cart")
-  alert("Product added to your cart")
+  alert("Producto agregado")
 }
 
   }
@@ -67,7 +67,7 @@ if(productExist) {
           onClick={handleAddToCart}
           className="mt-4 w-full bg-neutral-600 hover:bg-neutral-700 text-yellow font-bold py-2 px-4 rounded transition-colors"
         >
-          Add to cart
+          Agregar al carrito
         </button>
          <Link
     href="/"

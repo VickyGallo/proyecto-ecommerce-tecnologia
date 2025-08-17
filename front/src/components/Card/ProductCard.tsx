@@ -23,7 +23,7 @@ export const ProductCard: React.FC<ICardProps> = ({ name, price, image }) => {
 
       {/* Botón */}
       <button className="w-full bg-yellow-500 text-neutral-900 font-semibold py-2 rounded-lg hover:bg-yellow-400 transition-colors">
-        Agregar al Carrito
+        Detalle de Producto
       </button>
     </div>
   );

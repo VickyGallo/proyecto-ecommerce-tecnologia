@@ -1,3 +1,7 @@
 export interface ProductIDPageProps {
-  params: Promise<{ productID : string }>
+  params: { productID: string }
+}
+
+export interface FilterPageProps {
+  params: { categoryorname: string }
 }
