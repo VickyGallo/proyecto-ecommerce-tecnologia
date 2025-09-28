@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Menu, ShoppingCart, User, Search, LogOut } from "lucide-react";
+import { Menu, ShoppingCart, User, LogOut } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
 import { Button } from "../Button/Button";
 import { Sheet, SheetContent, SheetTrigger } from "../Sheet/Sheet";
@@ -19,54 +19,29 @@ export default function Navbar() {
 
   return (
     <header className="w-full border-b bg-gradient-to-r from-neutral-900 via-neutral-800 to-neutral-700/90 backdrop-blur supports-[backdrop-filter]:bg-neutral-800/60 shadow-md">
-      <div className="flex h-16 items-center justify-between px-6 md:px-10 font-inter">
-        <Link href="/" className="flex items-center gap-3 group">
+      <div className="flex h-16 items-center justify-between px-4 sm:px-6 md:px-10 font-inter">
+        
+        {/* Logo */}
+        <Link href="/" className="flex items-center gap-2 sm:gap-3 group">
           <img
             src="https://ik.imagekit.io/adiiqr0k8/Tech%20e-commerce/logo_carrito.png?updatedAt=1754609734939"
             alt="Logo"
-            className="h-8 w-auto object-contain transition-transform group-hover:scale-105"
+            className="h-7 sm:h-8 w-auto object-contain transition-transform group-hover:scale-105"
           />
-          <span className="font-semibold text-xl tracking-tight text-neutral-100 group-hover:text-gray-600 transition-colors">
+          <span className="font-semibold text-lg sm:text-xl tracking-tight text-neutral-100 group-hover:text-gray-400 transition-colors">
             TECH Ecommerce
           </span>
         </Link>
-{/* 
-        <nav className="hidden md:flex items-center gap-8">
-          <Link
-            href="/productos"
-            className="text-base font-medium text-neutral-200 hover:text-yellow-400 transition-colors px-2 py-1 rounded-md hover:bg-neutral-700/60"
-          >
-            Productos
-          </Link>
-          <Link
-            href="/categorias"
-            className="text-base font-medium text-neutral-200 hover:text-yellow-400 transition-colors px-2 py-1 rounded-md hover:bg-neutral-700/60"
-          >
-            Categorías
-          </Link>
-        </nav> */}
-<div className="flex flex-col items-center gap-4 justify-center">
-<Searchbar />
-{/* <div>
-  <Link href="/products/1">Cellphone</Link>
-  <Link href="/products/2">Laptops</Link>
-  <Link href="/products/3">Headsphones</Link>
-</div> */}
-</div>
 
-        <div className="flex items-center gap-2">
-          {/* <Button
-            variant="ghost"
-            size="icon"
-            className="hidden sm:flex hover:bg-neutral-700/60 text-neutral-300 hover:text-yellow-400 transition-colors"
-          >
-            <Search className="h-5 w-5" />
-            <span className="sr-only">Buscar</span>
-          </Button> */}
+        {/* Searchbar (oculto en mobile, visible en md en adelante) */}
+        <div className="hidden md:flex items-center justify-center flex-1 px-6">
+          <Searchbar />
+        </div>
 
+        {/* Acciones */}
+        <div className="flex items-center gap-2 sm:gap-3">
           {userData ? (
             <>
-
               <Button
                 variant="ghost"
                 size="icon"
@@ -78,7 +53,6 @@ export default function Navbar() {
                   <span className="sr-only">Dashboard</span>
                 </Link>
               </Button>
-
 
               <Button
                 variant="ghost"
@@ -92,7 +66,6 @@ export default function Navbar() {
                 </Link>
               </Button>
 
-              {/* LOGOUT */}
               <Button
                 variant="ghost"
                 size="icon"
@@ -138,52 +111,39 @@ export default function Navbar() {
             </SheetTrigger>
             <SheetContent
               side="right"
-              className="w-[300px] sm:w-[400px] bg-gradient-to-b from-neutral-900 via-neutral-800 to-neutral-700/90 border-l border-neutral-700 font-inter"
+              className="w-[260px] sm:w-[320px] bg-gradient-to-b from-neutral-900 via-neutral-800 to-neutral-700/90 border-l border-neutral-700 font-inter"
             >
               <div className="flex flex-col space-y-5 mt-6">
+                {/* Logo Mobile */}
                 <div className="flex items-center gap-3 pb-4 border-b border-neutral-700">
                   <img
-                    src="/logo.png"
+                    src="https://ik.imagekit.io/adiiqr0k8/Tech%20e-commerce/logo_carrito.png?updatedAt=1754609734939"
                     alt="Logo"
-                    className="h-8 w-auto object-contain"
+                    className="h-7 w-auto object-contain"
                   />
-                  <span className="font-semibold text-xl tracking-tight text-neutral-100">
+                  <span className="font-semibold text-lg text-neutral-100">
                     TECH Ecommerce
                   </span>
                 </div>
-                {/* <div className="flex flex-col gap-2">
-                  <Link
-                    href="/productos"
-                    className="text-base font-medium text-neutral-200 hover:text-yellow-400 transition-colors py-3 px-3 rounded-md hover:bg-neutral-700/60"
-                  >
-                    Productos
-                  </Link>
-                  <Link
-                    href="/categorias"
-                    className="text-base font-medium text-neutral-200 hover:text-yellow-400 transition-colors py-3 px-3 rounded-md hover:bg-neutral-700/60"
-                  >
-                    Categorías
-                  </Link>
-                </div> */}
 
-                <div className="border-t border-neutral-700 pt-4 flex flex-col gap-3">
+                <div className="flex flex-col gap-3">
                   {userData ? (
                     <>
                       <Link
                         href="/dashboard"
-                        className="text-base font-medium text-neutral-200 hover:text-yellow-400 transition-colors py-3 px-3 rounded-md hover:bg-neutral-700/60 flex items-center gap-2"
+                        className="text-base font-medium text-neutral-200 hover:text-yellow-400 transition-colors py-2 px-3 rounded-md hover:bg-neutral-700/60 flex items-center gap-2"
                       >
                         <User className="w-5 h-5" /> Dashboard
                       </Link>
                       <Link
                         href="/cart"
-                        className="text-base font-medium text-neutral-200 hover:text-yellow-400 transition-colors py-3 px-3 rounded-md hover:bg-neutral-700/60 flex items-center gap-2"
+                        className="text-base font-medium text-neutral-200 hover:text-yellow-400 transition-colors py-2 px-3 rounded-md hover:bg-neutral-700/60 flex items-center gap-2"
                       >
                         <ShoppingCart className="w-5 h-5" /> Carrito
                       </Link>
                       <button
                         onClick={handleLogout}
-                        className="text-base font-medium text-red-400 hover:text-red-500 transition-colors py-3 px-3 rounded-md hover:bg-neutral-700/60 flex items-center gap-2"
+                        className="text-base font-medium text-red-400 hover:text-red-500 transition-colors py-2 px-3 rounded-md hover:bg-neutral-700/60 flex items-center gap-2"
                       >
                         <LogOut className="w-5 h-5" /> Cerrar sesión
                       </button>
@@ -211,6 +171,11 @@ export default function Navbar() {
             </SheetContent>
           </Sheet>
         </div>
+      </div>
+
+      {/* Searchbar en mobile debajo del header */}
+      <div className="block md:hidden px-4 py-2 bg-neutral-900/70 border-t border-neutral-800">
+        <Searchbar />
       </div>
     </header>
   );

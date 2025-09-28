@@ -1,13 +1,13 @@
-// 'use client'
 
 import CardList from "@/components/CardList/CardList";
 import Hero from "@/components/Hero/Hero";
+
 
 export default function Home() {
   return (
     <>
       {/* Sección Hero */}
-      <Hero 
+            <Hero 
         title="Bienvenido a Tech Ecommerce"
         subtitle="Productos de ultima generacion"
         ctaHref="/register"

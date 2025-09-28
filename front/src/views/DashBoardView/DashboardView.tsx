@@ -29,7 +29,7 @@ const DashboardView = () => {
 
         <Link href="/dashboard/orders" className="mt-6 flex justify-end">
           <button className="px-4 py-2 rounded-lg bg-yellow-500 text-neutral-900 font-semibold hover:bg-yellow-400 transition-colors">
-            Ordenes
+            Ordenes 
           </button>
         </Link>
       </div>

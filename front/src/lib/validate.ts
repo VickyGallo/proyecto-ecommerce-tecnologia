@@ -15,8 +15,6 @@ export const validateFormLogin = ( values: ILoginPorps ) => {
          return errors;
        }
 
-
-
 export const validateFormRegister = Yup.object({
   email: Yup.string()
     .email('Email inválido')

@@ -5,7 +5,6 @@ import { createOrder } from "@/services/ordersServices";
 import { IProduct } from "@/types";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { Star } from "lucide-react";
 
 const CartView = () => {
   const { userData } = useAuth();
@@ -55,6 +54,7 @@ const CartView = () => {
     <div className="max-w-5xl mx-auto px-4 py-8">
       <h1 className="text-3xl font-bold text-yellow-800 mb-6">Tu Carrito</h1>
 
+
       {cart.length ? (
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {cart.map((product) => (
@@ -96,7 +96,7 @@ const CartView = () => {
                   <path d="M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2 -2l1 -12" />
                   <path d="M9 7V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3" />
                 </svg>
-                Eliminar
+                Eliminar ❌
               </button>
             </div>
           ))}
@@ -119,13 +119,13 @@ const CartView = () => {
     onClick={handleCheckout}
     className="bg-neutral-600 text-white px-6 py-2 rounded-lg hover:bg-primary/90 transition-colors"
   >
-    Confirmar Compra
+    Confirmar Compra 
   </button>
   <button
     onClick={handleClearCart}
     className="bg-neutral-800 text-neutral-400 px-6 py-2 rounded-lg hover:bg-red-900 transition-colors"
   >
-    Vaciar Carrito
+    Vaciar Carrito 
   </button>
   
 </div>

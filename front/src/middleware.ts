@@ -6,12 +6,12 @@ export function middleware(request: NextRequest) {
 
   const isLoggedIn = Boolean(sessionCookie);
 
-  // Rutas que requieren login
+
+  //aca protejo las rutas 
   if (["/dashboard", "/cart"].includes(pathname) && !isLoggedIn) {
     return NextResponse.redirect(new URL("/", request.url));
   }
 
-  // Rutas que NO deberían verse si ya estás logueado
   if (["/login", "/register"].includes(pathname) && isLoggedIn) {
     return NextResponse.redirect(new URL("/dashboard", request.url));
   }

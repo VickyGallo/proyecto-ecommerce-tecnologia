@@ -5,7 +5,6 @@ import { getOrders } from "@/services/ordersServices";
 import { IOrder } from "@/types";
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { Star } from "lucide-react"; // ícono de estrella
 
 const OrdersView = () => {
   const { userData } = useAuth();
@@ -26,20 +25,20 @@ const OrdersView = () => {
     <div className="max-w-5xl mx-auto px-4 py-8">
       <div className="flex flex-col sm:flex-row items-center justify-between mb-6 gap-4">
         <h1 className="text-3xl font-bold text-gray-800 text-center flex-1">
-          Mis Órdenes
+          Mis Órdenes 📝
         </h1>
         <Link
           href="/dashboard"
           className="bg-neutral-800 text-white px-5 py-2 rounded-lg hover:bg-neutral-800 transition-colors"
         >
-          Ir al Perfil
+          Ir al Perfil 
         </Link>
-        
+         
   <Link
     href="/"
     className="bg-yellow-700 text-neutral-900 px-6 py-2 rounded-lg hover:bg-yellow-500 transition-colors"
   >
-    Seguir Comprando
+    Seguir Comprando 
   </Link>
 
       </div>
